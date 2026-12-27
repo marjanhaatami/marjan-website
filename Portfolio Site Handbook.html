@@ -1,0 +1,589 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portfolio Site Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a single reading column like the portfolio itself, with a contents rail on wide screens.
+   Tokens are the portfolio's own (app/globals.css), plus a dark set. */
+:root {
+  --ink: #1A1A1A;
+  --muted: #5E5E5E;
+  --line: #DCDAD5;
+  --faint: #ECEAE5;
+  --paper: #FBFAF7;
+  --paper-edge: #CFCCC4;
+  --band: #E2DFD8;
+  --bg: #FFFFFF;
+  --code-bg: #F5F4F0;
+  --mark: #8A5A12;
+  --warn: #9B2C1F;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #ECEAE5; --muted: #A3A099; --line: #3A3936; --faint: #2A2927;
+    --paper: #23221F; --paper-edge: #4A4843; --band: #34322E; --bg: #161615;
+    --code-bg: #1E1D1B; --mark: #E0B36A; --warn: #F08B7A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #ECEAE5; --muted: #A3A099; --line: #3A3936; --faint: #2A2927;
+  --paper: #23221F; --paper-edge: #4A4843; --band: #34322E; --bg: #161615;
+  --code-bg: #1E1D1B; --mark: #E0B36A; --warn: #F08B7A; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.6; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { max-width: 66ch; }
+code { font-family: var(--mono); font-size: 0.82em; background: var(--code-bg); border: 1px solid var(--faint); padding: 1px 5px; border-radius: 3px; }
+.mono { font-family: var(--mono); font-size: 12px; line-height: 1.7; }
+.muted { color: var(--muted); }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 5vw, 64px); padding-block: 0 96px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+@media (min-width: 1000px) { .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 72px; } }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 32px 0; }
+.top .name { font-weight: 500; font-size: 15px; letter-spacing: 0.02em; }
+.hero { padding-block: 12vh 8vh; max-width: 820px; }
+.hero .kicker { margin: 0 0 20px; color: var(--muted); }
+.hero h1 { margin: 0 0 24px; font-weight: 300; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.015em; }
+.hero .lead { margin: 0; font-size: 19px; font-weight: 300; line-height: 1.65; }
+
+/* The work loop, drawn like the portfolio's timeline */
+.loop { margin-block: 0 12vh; border-top: 1px solid var(--ink); }
+.loop-track { position: relative; height: 24px; margin-top: 28px; }
+.loop-track .line { position: absolute; left: 0; right: 0; top: 11px; height: 1px; background: var(--ink); }
+.loop-track .dot { position: absolute; top: 7px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; border: 1px solid var(--ink); background: var(--ink); }
+.loop-track .dot.open { background: var(--bg); }
+.loop-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px; margin-top: 18px; }
+.loop-steps h3 { margin: 0 0 6px; font-weight: 400; font-size: 20px; }
+.loop-steps p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+
+/* Contents rail */
+.toc { font-family: var(--mono); font-size: 12px; }
+.toc p { margin: 0 0 10px; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.toc a { display: inline-block; padding: 6px 0; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .part { margin-top: 14px; color: var(--muted); }
+@media (min-width: 1000px) {
+  .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; }
+  .toc ol { flex-direction: column; flex-wrap: nowrap; }
+}
+
+/* Sections */
+.part-head { margin: 0 0 8px; color: var(--muted); }
+section.s { padding-block: 0 14vh; scroll-margin-top: 24px; min-width: 0; }
+.s-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 32px; }
+.s-head h2 { margin: 0; font-weight: 400; font-size: 24px; }
+.s h3 { margin: 40px 0 12px; font-weight: 400; font-size: 19px; }
+.s p { margin: 0 0 16px; }
+.s ul, .s ol { margin: 0 0 16px; padding-left: 22px; }
+.s li { margin-bottom: 6px; }
+.part-divider { border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 40px; }
+.part-divider h2 { margin: 0 0 8px; font-weight: 300; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
+.part-divider p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; border-top: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); padding: 12px 16px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--faint); }
+td:first-child { white-space: nowrap; }
+td code { white-space: nowrap; }
+
+/* Code blocks with copy */
+.code { position: relative; margin: 0 0 20px; min-width: 0; }
+.code-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-bottom: 0; padding: 0 0 0 14px; background: var(--code-bg); }
+.code-bar span { font-family: var(--mono); font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 11px; cursor: pointer; }
+.copy:hover { background: var(--faint); }
+pre { margin: 0; padding: 16px 14px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line); font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--ink); tab-size: 2; }
+pre .c { color: var(--muted); }
+pre .k { color: var(--mark); }
+
+/* Callouts */
+.note { border-left: 1px solid var(--ink); padding: 2px 0 2px 18px; margin: 0 0 20px; font-size: 15px; }
+.note strong { font-weight: 500; }
+.note.warn { border-left-color: var(--warn); }
+.note.warn strong { color: var(--warn); }
+
+/* Date examples */
+.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; border-top: 1px solid var(--line); margin-bottom: 20px; }
+.dates div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--faint); }
+.dates .in { font-family: var(--mono); font-size: 14px; }
+.dates .out { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* Sketchbook page type gallery */
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 32px; margin: 8px 0 24px; }
+.ptype { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.ptype-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ptype-head h3 { margin: 0; font-size: 18px; font-weight: 400; }
+.mini { aspect-ratio: 4 / 5; max-width: 100%; background: var(--paper); border: 1px solid var(--paper-edge);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 3px 0 -1px var(--paper), 0 4px 0 -1px var(--paper-edge);
+  padding: 18px; display: flex; flex-direction: column; font-size: 12px; }
+.mini .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mini .num { margin-top: 8px; font-family: var(--mono); font-size: 9px; color: var(--muted); }
+.mini .cover { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.mini .cover h4 { margin: 0 0 4px; font-weight: 300; font-size: 22px; line-height: 1.1; }
+.mini .tiny { font-family: var(--mono); font-size: 9px; color: var(--muted); margin: 0; }
+.mini .textpg { flex: 1; display: flex; align-items: center; font-weight: 300; font-size: 13px; line-height: 1.6; }
+.mini .img { flex: 1; min-height: 0; background: var(--faint); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9px; color: var(--muted); text-align: center; padding: 6px; }
+.mini .cap { margin: 8px 0 0; font-family: var(--mono); font-size: 9px; }
+.mini .notes { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.mini .notes .img { flex: 1.4; }
+.mini .notes p { margin: 0; font-family: var(--mono); font-size: 9px; }
+
+/* Structure diagram */
+.tree { font-family: var(--mono); font-size: 13px; line-height: 1.9; border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 24px; }
+.tree div { display: flex; gap: 12px; }
+.tree .i1 { padding-left: 22px; } .tree .i2 { padding-left: 44px; } .tree .i3 { padding-left: 66px; }
+.tree .what { color: var(--muted); font-size: 12px; }
+
+/* Checklist */
+.checks { list-style: none; padding: 0 !important; border-top: 1px solid var(--line); }
+.checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--faint); margin: 0; max-width: none; }
+.checks li::before { content: ""; width: 12px; height: 12px; margin-top: 6px; border: 1px solid var(--ink); border-radius: 50%; }
+.checks .bad { font-family: var(--mono); font-size: 13px; color: var(--warn); }
+.checks .good { font-family: var(--mono); font-size: 13px; }
+
+.foot { border-top: 1px solid var(--line); padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+
+<div class="wrap">
+  <header class="top mono">
+    <span class="name" style="font-family: var(--sans)">Marjan Hatami</span>
+    <span class="muted">Website handbook · Next.js static site</span>
+  </header>
+
+  <section class="hero">
+    <p class="kicker mono">Handbook</p>
+    <h1>How to work on your website</h1>
+    <p class="lead">Everything the site shows comes from one content file, written in a fixed format. This guide shows that format, piece by piece, with templates you can copy. The second part is for whoever changes the site's code.</p>
+  </section>
+
+  <div class="loop" aria-label="The work loop: edit, preview, publish">
+    <div class="loop-track" aria-hidden="true">
+      <span class="line"></span>
+      <span class="dot" style="left:0%"></span>
+      <span class="dot" style="left:50%"></span>
+      <span class="dot open" style="left:100%"></span>
+    </div>
+    <div class="loop-steps">
+      <div>
+        <h3>1. Edit</h3>
+        <p>Change text in <code>content/site.ts</code>. Add photos to <code>public/images</code>.</p>
+      </div>
+      <div>
+        <h3>2. Preview</h3>
+        <p>Leave this running. The page at localhost:3000 updates every time you save.</p>
+        <div class="code"><div class="code-bar"><span>terminal</span><button class="copy" type="button">Copy</button></div><pre>npm run dev</pre></div>
+      </div>
+      <div>
+        <h3>3. Publish</h3>
+        <p>Build the finished site, then drag the <code>out</code> folder onto Netlify.</p>
+        <div class="code"><div class="code-bar"><span>terminal</span><button class="copy" type="button">Copy</button></div><pre>npm run build</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li class="part">Content</li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#map">Where things live</a></li>
+        <li><a href="#about">About you</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#chapters">Chapters</a></li>
+        <li><a href="#pages">Sketchbook pages</a></li>
+        <li><a href="#images">Images</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#mistakes">Common mistakes</a></li>
+        <li><a href="#publish">Publishing</a></li>
+        <li class="part">Development</li>
+        <li><a href="#rules">Ground rules</a></li>
+        <li><a href="#architecture">How it's built</a></li>
+        <li><a href="#extend">Adding features</a></li>
+        <li><a href="#form">The contact form</a></li>
+        <li><a href="#verify">Checking changes</a></li>
+      </ol>
+    </nav>
+
+    <div style="min-width:0">
+      <div class="part-divider">
+        <p class="mono part-head">Part one</p>
+        <h2>Your content</h2>
+        <p>For you, day to day. No programming needed, only careful typing.</p>
+      </div>
+
+      <!-- SETUP -->
+      <section class="s" id="setup">
+        <div class="s-head"><h2>Setup</h2><span class="mono muted">once per computer</span></div>
+        <ol>
+          <li>Install <strong>Node.js</strong>, the version labelled LTS, from nodejs.org.</li>
+          <li>Install <strong>VS Code</strong> (free). It colours the content file and underlines mistakes as you type.</li>
+          <li>Open the website folder in VS Code, then open its terminal (<span class="mono">Terminal → New Terminal</span>) and run:</li>
+        </ol>
+        <div class="code"><div class="code-bar"><span>terminal · downloads what the site needs</span><button class="copy" type="button">Copy</button></div><pre>npm install</pre></div>
+        <p>Run it again only if the project's code is updated. To stop <code>npm run dev</code>, click the terminal and press <span class="mono">Ctrl + C</span>.</p>
+      </section>
+
+      <!-- MAP -->
+      <section class="s" id="map">
+        <div class="s-head"><h2>Where things live</h2><span class="mono muted">the files you touch</span></div>
+        <div class="tree" role="list">
+          <div role="listitem"><span>content/site.ts</span><span class="what">almost all text: about you, projects, courses</span></div>
+          <div role="listitem"><span>public/images/</span><span class="what">photos, plus a CV PDF if you have one</span></div>
+          <div role="listitem"><span>app/page.tsx</span><span class="what">wording of the "Need a hand with your project?" section</span></div>
+          <div role="listitem"><span>components/HelpForm.tsx</span><span class="what">the help topics (round buttons), in the list called TOPICS</span></div>
+          <div role="listitem"><span>app/self-studies/page.tsx</span><span class="what">the Self studies intro sentence</span></div>
+          <div role="listitem"><span>out/</span><span class="what">the finished website that <span class="mono">npm run build</span> makes. Upload this, never edit it.</span></div>
+        </div>
+        <p>In the content file, text in square brackets like <code>[Project title]</code> is a placeholder. Replace the brackets as well as the words.</p>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="s" id="about">
+        <div class="s-head"><h2>About you</h2><span class="mono muted">top of content/site.ts</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Where it shows</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>artistName</code></td><td>Header, footer and browser tab</td><td>"Marjan Hatami"</td></tr>
+            <tr><td><code>intro</code></td><td>The large opening line on the home page</td><td>"Rooms built from salt, wax and memory"</td></tr>
+            <tr><td><code>disciplines</code></td><td>Small line above the intro, and the tab title</td><td>"Sculpture, installation and mixed media"</td></tr>
+            <tr><td><code>about</code></td><td>About section, two or three sentences</td><td>"I work in Tehran and Berlin…"</td></tr>
+            <tr><td><code>city</code></td><td>Under About</td><td>"Berlin"</td></tr>
+            <tr><td><code>cvLink</code></td><td>A "CV" link under About. Leave <code>""</code> to hide it.</td><td>"images/cv.pdf"</td></tr>
+            <tr><td><code>instagram</code></td><td>Footer link. Leave <code>""</code> to hide it.</td><td>"https://instagram.com/yourname"</td></tr>
+            <tr><td><code>replyTime</code></td><td>"I reply within …" in the help section</td><td>"5 days"</td></tr>
+            <tr><td><code>timelineStart</code></td><td>First year on the home timeline. A plain number, no quotes.</td><td>2019</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- DATES -->
+      <section class="s" id="dates">
+        <div class="s-head"><h2>Dates</h2><span class="mono muted">one format everywhere</span></div>
+        <p>Write a year, or a year and month joined by a hyphen, always inside quotes. For something still going, write <code>null</code> with no quotes. The site works out spans, timelines and "now" from these.</p>
+        <div class="dates">
+          <div><div class="in">"2023"</div><div class="out">2023</div></div>
+          <div><div class="in">"2023-03"</div><div class="out">March 2023</div></div>
+          <div><div class="in">end: null</div><div class="out">now, still going</div></div>
+        </div>
+        <div class="note"><strong>Months are two digits:</strong> <code>"2023-03"</code>, never <code>"2023-3"</code> or <code>"March 2023"</code>.</div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="s" id="projects">
+        <div class="s-head"><h2>Projects</h2><span class="mono muted">inside projects: [ … ]</span></div>
+        <p>A project is a body of work that unfolds over time. Projects appear in the order you list them, numbered 01, 02, 03. To add one, copy this block, paste it after the last project, and put a comma between them.</p>
+        <div class="code"><div class="code-bar"><span>template · new project</span><button class="copy" type="button">Copy</button></div><pre>{
+  id: "stone-rooms",
+  title: "Stone Rooms",
+  summary: "The question or idea that holds this project together.",
+  materials: "Limestone, salt, found furniture",
+  cover: { image: "images/stone-rooms-cover.jpg", label: "Installation view" },
+  chapters: [
+    <span class="c">// one or more chapters, see below</span>
+  ]
+},</pre></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Becomes the address <span class="mono">/projects/stone-rooms/</span>. Use lowercase letters, numbers and hyphens, with no spaces. Every project needs a different one. Avoid changing it after publishing, or old links break.</td></tr>
+            <tr><td><code>featured</code></td><td>Optional. Add <code>featured: true,</code> to show this project large on the home page as the current project. If none is featured, the first project is used.</td></tr>
+            <tr><td><code>title</code>, <code>summary</code>, <code>materials</code></td><td>Plain text. The summary is the paragraph under the project title.</td></tr>
+            <tr><td><code>cover</code></td><td>The image used on the home page. <code>label</code> describes the photo for people who can't see it, and is shown in the grey box until you add an image.</td></tr>
+            <tr><td><code>chapters</code></td><td>The phases of the project. Its dates and the number of works are counted from these, so you don't type them.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- CHAPTERS -->
+      <section class="s" id="chapters">
+        <div class="s-head"><h2>Chapters</h2><span class="mono muted">each one is a sketchbook</span></div>
+        <p>Chapters are numbered I, II, III in order. Their dates may overlap, which the project timeline shows as overlapping bands.</p>
+        <div class="code"><div class="code-bar"><span>template · new chapter, inside chapters: [ … ]</span><button class="copy" type="button">Copy</button></div><pre>{
+  title: "Salt Studies",
+  start: "2024-10", end: null,
+  pages: [
+    { <span class="k">type: "cover"</span> },
+    { <span class="k">type: "text"</span>, text: "What this phase is about." },
+    <span class="c">// more pages, see the four page types below</span>
+  ]
+},</pre></div>
+        <p>A chapter with <code>end: null</code> is shown as still going, and its project counts as current.</p>
+      </section>
+
+      <!-- PAGES -->
+      <section class="s" id="pages">
+        <div class="s-head"><h2>Sketchbook pages</h2><span class="mono muted">four types</span></div>
+        <p>Each chapter's <code>pages</code> list is shown as a sketchbook: two pages side by side on a computer, one at a time on a phone. Page numbers are added automatically. Start every chapter with a cover.</p>
+
+        <div class="pages">
+          <div class="ptype">
+            <div class="ptype-head"><h3>Cover</h3><span class="mono muted">title page</span></div>
+            <div class="mini" aria-hidden="true"><div class="body"><div class="cover"><p class="tiny">Sketchbook III</p><div><h4>Salt Studies</h4><p class="tiny">October 2024 to now</p></div></div></div><div class="num">1</div></div>
+            <div class="code"><div class="code-bar"><span>filled in for you</span><button class="copy" type="button">Copy</button></div><pre>{ type: "cover" },</pre></div>
+          </div>
+
+          <div class="ptype">
+            <div class="ptype-head"><h3>Text</h3><span class="mono muted">a page of writing</span></div>
+            <div class="mini" aria-hidden="true"><div class="body"><div class="textpg">Salt keeps whatever it touches. I wanted a room that would slowly keep its visitors.</div></div><div class="num">2</div></div>
+            <div class="code"><div class="code-bar"><span>a paragraph or two</span><button class="copy" type="button">Copy</button></div><pre>{ type: "text", text: "Your words." },</pre></div>
+          </div>
+
+          <div class="ptype">
+            <div class="ptype-head"><h3>Work</h3><span class="mono muted">a finished piece</span></div>
+            <div class="mini" aria-hidden="true"><div class="body"><div class="img">Installation view</div><p class="cap"><span class="muted">III.1</span> Threshold, 2025. Salt, wax, steel</p></div><div class="num">3</div></div>
+            <div class="code"><div class="code-bar"><span>counted as a work</span><button class="copy" type="button">Copy</button></div><pre>{ type: "work",
+  image: "images/threshold.jpg",
+  label: "Installation view",
+  number: "III.1",
+  title: "Threshold",
+  year: "2025",
+  materials: "Salt, wax, steel" },</pre></div>
+          </div>
+
+          <div class="ptype">
+            <div class="ptype-head"><h3>Notes</h3><span class="mono muted">sketch or process</span></div>
+            <div class="mini" aria-hidden="true"><div class="body"><div class="notes"><div class="img">First sketch</div><p>Crystals grew faster near the window.</p></div></div><div class="num">4</div></div>
+            <div class="code"><div class="code-bar"><span>image + a short note</span><button class="copy" type="button">Copy</button></div><pre>{ type: "notes",
+  image: "images/sketch-01.jpg",
+  label: "First sketch",
+  text: "A note from the studio." },</pre></div>
+          </div>
+        </div>
+
+        <div class="note"><strong>Work numbers:</strong> the chapter's numeral, a full stop, then the order within that chapter. <code>"III.1"</code> is the first work in chapter III. You type these yourself, so keep them in sequence.</div>
+        <p><code>year</code> and <code>materials</code> on a work are optional. Every other field shown is needed.</p>
+      </section>
+
+      <!-- IMAGES -->
+      <section class="s" id="images">
+        <div class="s-head"><h2>Images</h2><span class="mono muted">public/images</span></div>
+        <ol>
+          <li>Export as JPG at about 80% quality, around 2000 px on the long side, under about 1 MB.</li>
+          <li>Name the file in lowercase with hyphens and no spaces: <code>stone-room-01.jpg</code>.</li>
+          <li>Put it in the <code>public/images</code> folder.</li>
+          <li>In the content file, write the path starting with <code>images/</code>, without <code>public</code> and without a leading slash.</li>
+        </ol>
+        <div class="code"><div class="code-bar"><span>image path</span><button class="copy" type="button">Copy</button></div><pre>image: "images/stone-room-01.jpg"</pre></div>
+        <p>Leave <code>image: ""</code> empty and the site shows a grey box with the <code>label</code> text, which is handy for planning a layout before the photos exist. Write the label as a description of the photo, because screen readers read it out.</p>
+      </section>
+
+      <!-- COURSES -->
+      <section class="s" id="courses">
+        <div class="s-head"><h2>Courses</h2><span class="mono muted">inside courses: [ … ]</span></div>
+        <p>The Self studies page lists these in order. The first one starts open.</p>
+        <div class="code"><div class="code-bar"><span>template · new course</span><button class="copy" type="button">Copy</button></div><pre>{
+  title: "Working with salt",
+  summary: "One line on what it covers.",
+  level: "Beginner", format: "Video",
+  status: "available", link: "https://…",
+  image: "", outcome: "What people can do by the end, and who it's for.",
+  needs: "Salt, a tray, a kettle",
+  lessons: [
+    { title: "Growing your first crystals", type: "Video" },
+    { title: "Fixing and sealing", type: "Reading" }
+  ]
+},</pre></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>status</code></td><td><code>"available"</code> shows a "Start the course" button going to <code>link</code>. <code>"soon"</code> shows "Coming soon" instead.</td></tr>
+            <tr><td><code>expected</code></td><td>Only for courses that are coming soon, e.g. <code>expected: "March 2027"</code>.</td></tr>
+            <tr><td><code>link</code></td><td>A video playlist, another website, or a PDF in public/images written as <code>"images/course.pdf"</code>.</td></tr>
+            <tr><td><code>level</code>, <code>format</code>, lesson <code>type</code></td><td>Free text. Keep the wording consistent across courses: Video, Reading, Exercise, PDF.</td></tr>
+            <tr><td><code>needs</code></td><td>Optional. Shown as "You will need: …".</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- MISTAKES -->
+      <section class="s" id="mistakes">
+        <div class="s-head"><h2>Common mistakes</h2><span class="mono muted">and how they look</span></div>
+        <p>If something is wrong, the preview shows a red error with the file and line number. These cause almost all of them.</p>
+        <ul class="checks">
+          <li><div><strong>A missing comma between blocks or fields</strong><br><span class="bad">} {</span> should be <span class="good">}, {</span></div></li>
+          <li><div><strong>A missing quote</strong><br><span class="bad">title: "Stone Rooms,</span> should be <span class="good">title: "Stone Rooms",</span></div></li>
+          <li><div><strong>Curly quotes pasted from Word or Notes</strong><br><span class="bad">“Stone Rooms”</span> should be <span class="good">"Stone Rooms"</span>. Type quotes directly in VS Code.</div></li>
+          <li><div><strong>A double quote inside the text</strong><br>Use a single quote or ’ instead, or put a backslash before it: <span class="good">"the \"white room\""</span></div></li>
+          <li><div><strong><code>null</code> in quotes</strong><br><span class="bad">end: "null"</span> should be <span class="good">end: null</span></div></li>
+          <li><div><strong>A misspelt field name</strong><br><span class="bad">titel:</span> or <span class="bad">Title:</span>. Field names are exact and lowercase.</div></li>
+          <li><div><strong>A wrong image path</strong><br><span class="bad">"public/images/a.jpg"</span> or <span class="bad">"Images/A.JPG"</span> should be <span class="good">"images/a.jpg"</span>, matching the file name exactly.</div></li>
+          <li><div><strong>Two projects with the same <code>id</code></strong><br>The second one can't be opened. Every id must be different.</div></li>
+        </ul>
+      </section>
+
+      <!-- PUBLISH -->
+      <section class="s" id="publish">
+        <div class="s-head"><h2>Publishing</h2><span class="mono muted">Netlify</span></div>
+        <h3 style="margin-top:0">Every time</h3>
+        <ol>
+          <li>Run <code>npm run build</code>. It stops with an error if something in the content is broken, so nothing broken goes online.</li>
+          <li>On Netlify, open your site's <strong>Deploys</strong> page and drag the <code>out</code> folder onto it.</li>
+        </ol>
+        <h3>The first time only</h3>
+        <ol>
+          <li>Create a free account at netlify.com and choose <strong>Add new site → Deploy manually</strong>. Drag in <code>out</code>.</li>
+          <li>Open <strong>Forms</strong>, enable form detection, then drag <code>out</code> in again so Netlify finds the Ask for help form.</li>
+          <li>Go to <strong>Forms → Form notifications → Email notification</strong> and choose the <code>ask-for-help</code> form.</li>
+          <li>Send yourself a test message with a photo attached, and check that the email arrives.</li>
+          <li>Connect your own domain under <strong>Domain management</strong>.</li>
+        </ol>
+        <div class="note"><strong>Expected while previewing:</strong> on your own computer the form always says "Your message didn't send". It only works once the site is on Netlify.</div>
+      </section>
+
+      <div class="part-divider">
+        <p class="mono part-head">Part two</p>
+        <h2>Developing the site</h2>
+        <p>For whoever changes the code, or for Claude. The project's CLAUDE.md file holds the same rules.</p>
+      </div>
+
+      <!-- RULES -->
+      <section class="s" id="rules">
+        <div class="s-head"><h2>Ground rules</h2><span class="mono muted">Next.js 16 · React 19 · TypeScript</span></div>
+        <ul>
+          <li><strong>The site is a static export.</strong> <code>output: "export"</code> writes plain files to <code>out/</code>. Nothing may need a server: no Route Handlers, Server Actions, <code>cookies()</code> or <code>headers()</code>, no ISR, and no image optimisation.</li>
+          <li><strong>The content format is a contract.</strong> Marjan edits <code>content/site.ts</code> by hand. A new field should be optional, or come with a sensible default. Keep the file's comments readable for someone who doesn't program. Image paths stay <code>"images/x.jpg"</code>.</li>
+          <li><strong>Keep the README true.</strong> If you change how content is edited or published, update <code>README.md</code> and this handbook in the same change.</li>
+          <li><strong>Keep the visual system.</strong> All styling is in <code>app/globals.css</code>, using plain class names and the tokens on <code>:root</code>. There are no CSS modules and no Tailwind.</li>
+        </ul>
+        <div class="code"><div class="code-bar"><span>commands</span><button class="copy" type="button">Copy</button></div><pre>npm run dev        <span class="c"># localhost:3000, reloads on save</span>
+npm run build      <span class="c"># static export to out/, also type-checks</span>
+npm run typecheck  <span class="c"># tsc --noEmit</span>
+npm start          <span class="c"># serve out/ locally</span></pre></div>
+      </section>
+
+      <!-- ARCHITECTURE -->
+      <section class="s" id="architecture">
+        <div class="s-head"><h2>How it's built</h2><span class="mono muted">data flows one way</span></div>
+        <div class="tree" role="list">
+          <div role="listitem"><span>content/site.ts</span><span class="what">raw content, typed by lib/types.ts</span></div>
+          <div class="i1" role="listitem"><span>lib/projects.ts</span><span class="what">adds no, startDate, endDate, ongoing, works, span, chapterText</span></div>
+          <div class="i2" role="listitem"><span>app/**/page.tsx</span><span class="what">server pages, run at build time</span></div>
+          <div class="i3" role="listitem"><span>components/*</span><span class="what">client components get slim, serializable props</span></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Route</th><th>File</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">/</span></td><td><code>app/page.tsx</code></td><td>Featured project, Timeline, Archive, About, HelpForm</td></tr>
+            <tr><td><span class="mono">/projects/&lt;id&gt;/</span></td><td><code>app/projects/[id]/page.tsx</code></td><td>One page per id via <code>generateStaticParams</code>. <code>dynamicParams = false</code>, so unknown ids get a 404.</td></tr>
+            <tr><td><span class="mono">/self-studies/</span></td><td><code>app/self-studies/page.tsx</code></td><td>CourseList accordion</td></tr>
+            <tr><td><span class="mono">old URLs</span></td><td><code>public/_redirects</code></td><td>Sends <span class="mono">project.html?id=…</span> to the new addresses</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Two rules that are easy to break</h3>
+        <div class="note warn"><strong>Client components never import <code>lib/projects.ts</code> or <code>content/site.ts</code>.</strong> Doing so ships all the content to the browser. Build props in the server page, and import URL helpers from <code>lib/urls.ts</code>, which has no content in it.</div>
+        <div class="note warn"><strong>Never read <code>new Date()</code> or <code>window</code> while rendering.</strong> The HTML is made at build time. Timelines and the © year use <code>useNow(buildNow)</code>, a <code>useSyncExternalStore</code> hook: the static HTML and hydration use the build date, then it switches to the visitor's date. The sketchbook's 1-page or 2-page layout uses the same pattern for its media query.</div>
+      </section>
+
+      <!-- EXTEND -->
+      <section class="s" id="extend">
+        <div class="s-head"><h2>Adding features</h2><span class="mono muted">recipes</span></div>
+
+        <h3 style="margin-top:0">A new sketchbook page type</h3>
+        <ol>
+          <li>Add it to the <code>Page</code> union in <code>lib/types.ts</code>.</li>
+          <li>Add a <code>case</code> to <code>PageContent</code> in <code>components/Sketchbook.tsx</code>.</li>
+          <li>Style it in <code>app/globals.css</code> next to <code>.pg-text</code> and <code>.pg-notes</code>, and keep it inside the 4:5 page.</li>
+          <li>Document it in the comment at the top of <code>content/site.ts</code>, in the README, and here.</li>
+          <li>If it should count as a work, update the count in <code>lib/projects.ts</code>.</li>
+        </ol>
+        <div class="code"><div class="code-bar"><span>lib/types.ts · example</span><button class="copy" type="button">Copy</button></div><pre>export type Page =
+  | { type: "cover" }
+  | { type: "text"; text: string }
+  | { type: "work"; image: string; label: string; number: string; title: string; year?: string; materials?: string }
+  | { type: "notes"; image: string; label: string; text: string }
+  | { type: "quote"; text: string; source?: string };  <span class="c">// new</span></pre></div>
+
+        <h3>A new content field</h3>
+        <ol>
+          <li>Add it to the type in <code>lib/types.ts</code>, as optional (<code>field?: string</code>) so existing content still builds.</li>
+          <li>Add it with a comment to <code>content/site.ts</code>.</li>
+          <li>Read it in the server page, and pass it down as a prop if a client component needs it.</li>
+        </ol>
+
+        <h3>A new page</h3>
+        <ol>
+          <li>Create <code>app/&lt;name&gt;/page.tsx</code> as a server component, and export <code>metadata</code> with a title.</li>
+          <li>Add it to the nav in <code>components/NavLinks.tsx</code> and to the footer in <code>app/layout.tsx</code>. Links end with a slash: <code>/name/</code>.</li>
+          <li>Reuse the existing classes: <code>page-hero</code>, <code>section</code>, <code>section-head</code>, <code>facts</code>.</li>
+        </ol>
+
+        <h3>Styling</h3>
+        <p>Colours come from tokens on <code>:root</code>: <code>--ink</code>, <code>--muted</code>, <code>--line</code>, <code>--faint</code>, <code>--paper</code>, <code>--band</code>. The fonts are Hanken Grotesk for text and IBM Plex Mono for labels, loaded by <code>next/font</code> in <code>app/layout.tsx</code> and used through <code>--sans</code> and <code>--mono</code>. Keep tap targets at least 44 px tall and keep the visible focus outlines.</p>
+      </section>
+
+      <!-- FORM -->
+      <section class="s" id="form">
+        <div class="s-head"><h2>The contact form</h2><span class="mono muted">components/HelpForm.tsx</span></div>
+        <p>Netlify finds the form by reading <code>out/index.html</code> when the site is deployed, so the form must stay in the static HTML. These parts must not change, or messages stop arriving:</p>
+        <div class="code"><div class="code-bar"><span>required markup</span><button class="copy" type="button">Copy</button></div><pre>&lt;form name="ask-for-help" method="POST" encType="multipart/form-data"
+      data-netlify="true" netlify-honeypot="company"&gt;
+  &lt;input type="hidden" name="form-name" value="ask-for-help" /&gt;
+  &lt;input name="company" /&gt;  <span class="c">{/* honeypot, visually hidden */}</span>
+  &lt;input type="file" name="file_1" /&gt;  <span class="c">{/* file_2, file_3 */}</span></pre></div>
+        <ul>
+          <li>The file inputs are real inputs. React state only mirrors their file names, and the form posts <code>new FormData(form)</code> to <code>/</code>.</li>
+          <li>The upload limit is 3 files and 8 MB in total, Netlify's limit. If you change it, change <code>SLOTS</code> and <code>MAX</code>, the hint text and the README together.</li>
+          <li>Adding a field is fine: give it a <code>name</code>, and Netlify picks it up on the next deploy.</li>
+        </ul>
+      </section>
+
+      <!-- VERIFY -->
+      <section class="s" id="verify">
+        <div class="s-head"><h2>Checking changes</h2><span class="mono muted">there is no test suite</span></div>
+        <ul class="checks">
+          <li><div><strong><code>npm run build</code> passes</strong>, which also type-checks the content.</div></li>
+          <li><div><strong>The browser console is clean</strong> on all three pages. A hydration warning means something read the date or <code>window</code> while rendering.</div></li>
+          <li><div><strong>Phone width works</strong> (about 390 px): there's no sideways scrolling, and the sketchbook shows one page at a time.</div></li>
+          <li><div><strong>The keyboard works:</strong> the skip link, arrow keys on the sketchbook, and the accordion.</div></li>
+          <li><div><strong>After deploying a form change,</strong> send one real message with a file attached.</div></li>
+        </ul>
+      </section>
+
+      <footer class="foot mono muted">
+        <span>Marjan Hatami · website handbook</span>
+        <a href="#setup">Back to the start</a>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.closest(".code").querySelector("pre");
+    var text = pre.innerText;
+    var done = function (label) { btn.textContent = label; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    var select = function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      done("Selected");
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { done("Copied"); }, select);
+    } catch (e) { select(); }
+  });
+});
+</script>
+
+</body></html>

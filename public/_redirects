@@ -1,0 +1,4 @@
+# Netlify redirects: send links to the old site's pages to the new addresses
+/project.html  id=:id  /projects/:id/   301
+/project.html          /                301
+/self-studies.html     /self-studies/   301
